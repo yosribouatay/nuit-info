@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musée du temps 2006 → 2046</title>
+<meta name="description" content="Un musée virtuel : les réussites réelles de 2006 à 2026 et un futur imaginé jusqu'en 2046.">
+<meta name="theme-color" content="#050a22">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<!-- Remplacer https://VOTRE-SITE/musee/ par l'adresse en ligne (adresse complète obligatoire) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://VOTRE-SITE/musee/">
+<meta property="og:title" content="Musée du temps 2006 → 2046">
+<meta property="og:description" content="Voyagez des réussites réelles au futur imaginé et tamponnez votre Passeport temporel.">
+<meta property="og:image" content="https://VOTRE-SITE/musee/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://VOTRE-SITE/musee/assets/og.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <h1><img src="assets/logo.svg" alt="" width="40" height="40">Musée du temps</h1>
+ <button id="b-reussite">Ma réussite 2046</button>
+ <button id="b-passeport">Mon passeport (<span id="compte">0</span>)</button>
+ <button id="b-aide" aria-keyshortcuts="?">Aide (?)</button>
+ <button id="b-note">Démarche design</button>
+</header>
+<main>
+ <section class="heros" aria-labelledby="t-heros">
+  <div>
+   <p class="sur-titre">Nuit de l'Info 2026</p>
+   <h2 id="t-heros">40 ans de réussites,<br><span>un seul voyage</span></h2>
+   <p>Du réel au futur imaginé : explorez 15 salles et tamponnez votre passeport.</p>
+   <a class="btn principal" href="#salles">Explorer les salles</a> <button id="b-jeu">Jouer : réel ou imaginé ?</button>
+   <p class="progres"><label for="barre">Votre passeport : <span id="progres-texte"></span></label><progress id="barre" max="15" value="0"></progress></p>
+  </div>
+  <img src="assets/heros.svg" alt="" width="360" height="300">
+ </section>
+ <section id="machine" aria-label="Curseur temporel">
+  <div class="piste"><span id="fusee"><img src="assets/logo.svg" alt="" width="44" height="44"></span></div>
+  <input id="curseur" type="range" min="2006" max="2046" value="2006" aria-label="Année du voyage">
+  <p id="escale" aria-live="polite"></p>
+  <button id="voir">Voir cette salle</button>
+ </section>
+ <div class="filtres">
+  <input id="q" type="search" placeholder="Année ou mot (touche /)" aria-label="Chercher">
+  <select id="type" aria-label="Époque"><option value="">Toutes les époques</option><option value="reel">Réel (2006-2026)</option><option value="futur">Imaginé (2027-2046)</option></select>
+  <button id="visite" class="principal">Visite guidée</button>
+ </div>
+ <p id="statut" role="status"></p>
+ <ul id="salles"></ul>
+ <section id="vide" hidden>
+  <img src="assets/brandak/vide.svg" alt="Fusée perdue dans une boucle temporelle" width="480" height="300">
+  <h2>Aucun artefact à cet endroit du temps</h2>
+  <p>Notre musée couvre les années 2006 à 2046. Essayez un autre mot.</p>
+  <button id="retour" class="principal">Revenir à toutes les salles</button>
+ </section>
+</main>
+<dialog id="d-accueil" aria-label="Bienvenue">
+ <img src="assets/brandak/onboarding.svg" alt="Frise : 2006 à 2026 réel, 2027 à 2046 imaginé" width="640" height="320">
+ <h2>Bienvenue à bord</h2>
+ <p><b style="color:var(--reel)">Vert</b> : événements réels, de 2006 à 2026. <b style="color:var(--futur)">Violet</b> : futur imaginé, de 2027 à 2046. Tamponnez les salles pour remplir votre passeport.</p>
+ <form method="dialog"><button class="principal">Commencer la visite</button></form>
+</dialog>
+<dialog id="d-aide" aria-label="Aide">
+ <img src="assets/brandak/aide.svg" alt="Touches flèche gauche, flèche droite, barre oblique et point d'interrogation" width="480" height="220">
+ <ul><li>← → : salle précédente ou suivante</li><li>/ : chercher</li><li>? : cette aide</li><li>Curseur : flèches pour voyager année par année</li><li>Bouton Écouter : audioguide</li><li>Échap : fermer une fenêtre</li><li>Tab et Entrée : tout utiliser au clavier</li></ul>
+ <form method="dialog"><button>Fermer</button></form>
+</dialog>
+<dialog id="d-passeport" aria-label="Passeport temporel">
+ <label>Votre prénom <input id="nom" maxlength="24"></label>
+ <p><canvas id="carte" width="1000" height="620" role="img" aria-label="Votre passeport temporel"></canvas></p>
+ <button id="telecharger" class="principal">Télécharger mon passeport</button>
+ <form method="dialog" style="display:inline"><button>Fermer</button></form>
+</dialog>
+<dialog id="d-note" aria-label="Démarche design">
+ <h2>Démarche design</h2>
+ <p><b>État actuel :</b> les visuels de cette version sont provisoires. Les exports Brandak ne sont pas encore intégrés.</p>
+ <ul><li><b>Fonctions</b> : curseur temporel, jeu « Réel ou imaginé ? », visite guidée, audioguide, création d’une salle de 2046.</li><li><b>Accueil</b> : expliquer la différence entre réel et imaginé.</li><li><b>Recherche sans résultat</b> : proposer un retour aux salles.</li><li><b>Aide</b> : montrer les raccourcis.</li><li><b>Partage du lien</b> : annoncer le musée.</li><li><b>Détournement</b> : un visuel de badge ou d'événement devient un Passeport temporel qui se tamponne.</li></ul>
+ <p><b>Cohérence</b> : fond nuit, or pour l'action, vert pour le réel, violet pour l'imaginé, angles de 16 px, logo fusée.</p>
+ <form method="dialog"><button>Fermer</button></form>
+</dialog>
+<dialog id="d-reussite" aria-labelledby="t-reussite">
+ <h2 id="t-reussite">Ma réussite de 2046</h2>
+ <p>Quelle invention rêvez-vous de voir ? Créez votre salle.</p>
+ <p><label>Mon invention<br><input id="r-titre" maxlength="40" placeholder="Une école qui voyage"></label></p>
+ <p><label>Votre prénom<br><input id="r-nom" maxlength="24"></label></p>
+ <p><label>Année : <b id="r-an-texte">2035</b><br><input id="r-an" type="range" min="2027" max="2046" value="2035"></label></p>
+ <canvas id="r-carte" width="1000" height="620" role="img" aria-label="Aperçu de votre salle"></canvas>
+ <p><button id="r-telecharger" class="principal">Télécharger ma salle</button></p>
+ <form method="dialog"><button>Fermer</button></form>
+</dialog>
+<dialog id="d-jeu" aria-labelledby="t-jeu">
+ <h2 id="t-jeu">Réel ou imaginé ?</h2>
+ <p id="j-num"></p>
+ <p id="j-question" class="question"></p>
+ <p class="choix"><button id="j-reel">Réel</button> <button id="j-futur">Imaginé</button></p>
+ <p id="j-retour" role="status"></p>
+ <button id="j-suite" class="principal" hidden>Continuer</button>
+ <form method="dialog"><button>Fermer</button></form>
+</dialog>
+<footer><p><a href="../pitch/">▶ Voir la vidéo de notre voyage</a> · <button id="partager">Partager le musée</button> <span id="partage-etat" role="status"></span></p><small>2006-2026 : faits réels. 2027-2046 : fiction.</small></footer>
+<script src="app.js"></script>
+</body>
+</html>

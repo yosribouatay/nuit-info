@@ -1,0 +1,15 @@
+<ul class="mur">
+    {% for e in expositions %}
+    <li class="oeuvre oeuvre-{{ e.statut }}">
+        <a href="{{ path('exposition', {slug: e.slug}) }}">
+            <span class="cadre"><img src="{{ app.request.basePath }}/img/{{ e.slug }}.svg" alt="" width="800" height="600" loading="lazy"></span>
+            <span class="cartel">
+                <span class="annee">{{ e.annee }}</span>
+                <span class="titre">{{ e.titre }}</span>
+                <span class="lieu">{{ e.lieu }}</span>
+                {% include '_statut.html.twig' with {statut: e.statut} only %}
+            </span>
+        </a>
+    </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+{% block titre %}{{ expo.titre }}{% endblock %}
+{% block contenu %}
+<article class="fiche fiche-{{ expo.statut }}">
+    <div class="fiche-image">
+        <figure class="cadre">
+            <img src="{{ app.request.basePath }}/img/{{ expo.slug }}.svg" alt="Illustration de l’exposition « {{ expo.titre }} »" width="800" height="600">
+        </figure>
+    </div>
+    <div class="fiche-texte">
+        {% include '_statut.html.twig' with {statut: expo.statut} only %}
+        <h1>{{ expo.titre }}</h1>
+        <dl class="reperes">
+            <div><dt>Date</dt><dd>{{ expo.date }}</dd></div>
+            <div><dt>Lieu</dt><dd>{{ expo.lieu }}</dd></div>
+            <div><dt>Salle</dt><dd><a href="{{ path('salle', {slug: salle.slug}) }}">{{ salle.nom }}</a></dd></div>
+        </dl>
+        {% if expo.statut == 'fictif' %}<p class="avertissement">Ce récit est une fiction : les personnes et le projet décrits n’existent pas.</p>{% endif %}
+
+        <h2>Quel problème fallait-il résoudre ?</h2>
+        <p>{{ expo.probleme }}</p>
+        <h2>Qui a imaginé une solution ?</h2>
+        <p>{{ expo.qui }}</p>
+        <h2>La solution</h2>
+        <p>{{ expo.solution }}</p>
+        <h2>Qu’est-ce qu’elle a changé dans la vie des gens ?</h2>
+        <p>{{ expo.impact }}</p>
+
+        {% if expo.statut == 'reel' %}
+        <section class="sources">
+            <h2>Sources</h2>
+            <ul>
+                {% for s in expo.sources %}
+                <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.titre }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+        {% if expo.enquete ?? false %}
+            <p class="appel">Deux documents ne s’accordent pas sur l’inauguration. <a href="{{ path('enquete') }}">Mener l’enquête</a></p>
+        {% endif %}
+    </div>
+</article>
+<nav class="voisines" aria-label="Expositions voisines">
+    {% if voisines.avant %}<a href="{{ path('exposition', {slug: voisines.avant.slug}) }}" rel="prev">Avant, en {{ voisines.avant.annee }} : {{ voisines.avant.titre }}</a>{% else %}<span></span>{% endif %}
+    {% if voisines.apres %}<a href="{{ path('exposition', {slug: voisines.apres.slug}) }}" rel="next">Ensuite, en {{ voisines.apres.annee }} : {{ voisines.apres.titre }}</a>{% endif %}
+</nav>
+{% endblock %}

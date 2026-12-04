@@ -1,0 +1,15 @@
+MUSEE 2046
+
+1) Voyage 3D (Node.js 20.19+ ou 22.12+)
+   cd musee2046-voyage
+   npm.cmd ci
+   npm.cmd run dev
+   puis ouvrir http://localhost:5173
+
+2) Musee PHP, pour les boutons "Voir la fiche" (PHP 8.1+ et Composer), dans une 2e fenetre
+   cd musee2046
+   composer install
+   composer serve
+   puis http://127.0.0.1:8000
+
+Sur macOS ou Linux, taper "npm" a la place de "npm.cmd".

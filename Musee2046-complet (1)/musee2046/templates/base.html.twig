@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titre %}Les réussites de l’humanité{% endblock %} — Musée 2046</title>
+    <meta name="description" content="Un musée virtuel pour voyager entre 2006 et 2046.">
+    <link rel="stylesheet" href="{{ app.request.basePath }}/css/musee.css">
+    <script src="{{ app.request.basePath }}/js/musee.js" defer></script>
+</head>
+<body class="{% block classe %}{% endblock %}">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+{% block entete %}
+<header class="entete">
+    <a class="marque" href="{{ path('entree') }}">Musée 2046</a>
+    <nav aria-label="Navigation principale">
+        {% set route = app.request.attributes.get('_route') %}
+        <a href="{{ path('frise') }}" {% if route == 'frise' %}aria-current="page"{% endif %}>La frise</a>
+        <a href="{{ path('salles') }}" {% if route in ['salles', 'salle'] %}aria-current="page"{% endif %}>Les salles</a>
+        <a href="{{ path('enquete') }}" {% if route == 'enquete' %}aria-current="page"{% endif %}>L’enquête</a>
+        <a href="{{ path('histoire') }}" {% if route == 'histoire' %}aria-current="page"{% endif %}>Notre histoire</a>
+    </nav>
+</header>
+{% endblock %}
+<main id="contenu">{% block contenu %}{% endblock %}</main>
+{% block pied %}
+<footer class="pied">
+    <p>Les réussites réelles sont accompagnées de leurs sources. Les expositions « Futur imaginé » sont des fictions. Les images sont des illustrations, pas des photographies.</p>
+</footer>
+{% endblock %}
+</body>
+</html>

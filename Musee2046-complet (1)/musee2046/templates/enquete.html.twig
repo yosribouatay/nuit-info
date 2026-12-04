@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+{% block titre %}L’enquête{% endblock %}
+{% block contenu %}
+{% set messages = {
+    1: 'Dans la salle du futur, quelque chose cloche. Lisez les trois pièces, puis cochez les deux qui se contredisent.',
+    2: 'Bien vu ! Maintenant, trouvez pourquoi. Le carnet du jardin a peut-être la réponse.',
+    3: 'Enquête résolue. Bravo, vous avez l’œil d’une personne qui vérifie ses sources.'
+} %}
+{% include '_milo.html.twig' with {message: messages[etape]} only %}
+
+<h1>Quand AquaToit a‑t‑il été inauguré ?</h1>
+<p class="chapeau">Salle du futur. Tout ce dossier est imaginé.</p>
+
+<div aria-live="polite">
+    {% for type, textes in app.flashes %}{% for t in textes %}<p class="retour retour-{{ type }}">{{ t }}</p>{% endfor %}{% endfor %}
+</div>
+
+<form method="post" action="{{ path('enquete_repondre') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('enquete') }}">
+    <div class="table">
+        <label class="piece piece-invitation">
+            {% if etape == 1 %}<span class="choix"><input type="checkbox" name="pieces[]" value="invitation"> Pièce A</span>{% else %}<span class="choix">Pièce A</span>{% endif %}
+            <strong>Carton d’invitation</strong>
+            <span>L’école vous invite à l’inauguration d’AquaToit, le <b>15 mars 2042</b> à 10 h, dans le jardin.</span>
+            <small>Imprimé le 20 février 2042</small>
+        </label>
+        <label class="piece piece-plaque">
+            {% if etape == 1 %}<span class="choix"><input type="checkbox" name="pieces[]" value="plaque"> Pièce B</span>{% else %}<span class="choix">Pièce B</span>{% endif %}
+            <strong>Plaque à l’entrée du jardin</strong>
+            <span>AquaToit<br>Inauguré le <b>17 mai 2042</b><br>par les élèves de l’école</span>
+        </label>
+        <label class="piece piece-carnet">
+            {% if etape == 1 %}<span class="choix"><input type="checkbox" name="pieces[]" value="carnet"> Pièce C</span>{% else %}<span class="choix">Pièce C</span>{% endif %}
+            <strong>Carnet du jardin</strong>
+            <span>2 mars : premiers litres dans le réservoir !</span>
+            <span>11 mars : tempête cette nuit, deux panneaux du toit arrachés.</span>
+            <span>28 avril : les nouveaux panneaux sont posés.</span>
+            <span>16 mai : le réservoir est de nouveau plein. Prêts pour demain.</span>
+        </label>
+    </div>
+
+    {% if etape == 1 %}
+        <button class="bouton" type="submit">Signaler l’incohérence</button>
+    {% elseif etape == 2 %}
+        <fieldset class="hypotheses">
+            <legend>Pourquoi deux dates ?</legend>
+            <label><input type="radio" name="explication" value="erreur" required> Le graveur de la plaque s’est trompé de mois.</label>
+            <label><input type="radio" name="explication" value="tempete"> La cérémonie a été reportée après des dégâts sur le toit.</label>
+            <label><input type="radio" name="explication" value="deux-toits"> L’école a construit deux toits différents.</label>
+        </fieldset>
+        <button class="bouton" type="submit">Vérifier mon explication</button>
+    {% endif %}
+</form>
+
+{% if etape == 3 %}
+<section class="resolution">
+    <h2>L’explication</h2>
+    <p>Les invitations ont été imprimées en février pour le 15 mars. Dans la nuit du 11 mars, une tempête a arraché deux panneaux du toit. La cérémonie a été reportée au 17 mai, après les réparations. La plaque donne la date réelle de l’inauguration ; le carton, la date prévue.</p>
+    <p>Un document peut être authentique et pourtant ne pas dire ce qui s’est passé. C’est pourquoi on recoupe les pièces.</p>
+    <a class="bouton" href="{{ path('exposition', {slug: 'aquatoit'}) }}">Revoir la fiche AquaToit</a>
+</section>
+{% endif %}
+{% if etape > 1 %}
+<form method="post" action="{{ path('enquete_recommencer') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('enquete') }}">
+    <button class="lien" type="submit">Recommencer l’enquête</button>
+</form>
+{% endif %}
+{% endblock %}

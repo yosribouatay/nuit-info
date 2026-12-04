@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block titre %}Les salles{% endblock %}
+{% block contenu %}
+{% include '_milo.html.twig' with {message: 'Trois portes, trois centres d’intérêt. Entrez par celle qui vous attire.'} only %}
+<h1>Les salles</h1>
+<ul class="portes">
+    {% for s in salles %}
+    <li><a href="{{ path('salle', {slug: s.slug}) }}">
+        <span class="nom">{{ s.nom }}</span>
+        <span>{{ s.accroche }}</span>
+    </a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

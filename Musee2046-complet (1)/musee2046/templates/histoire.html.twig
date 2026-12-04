@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block titre %}Notre histoire{% endblock %}
+{% block contenu %}
+{% include '_milo.html.twig' with {message: 'Voici comment ce musée est né. Un conseil : l’histoire du voyage dans le temps fait partie de la fiction !'} only %}
+<article class="recit">
+    <h1>Un musée rapporté du futur</h1>
+    <p>En 2026, notre équipe se retrouve projetée en 2046. Elle découvre comment des chercheurs, des associations et des habitants ont trouvé des solutions à des problèmes de leur époque, comme le manque d’eau ou la difficulté de réparer certains appareils.</p>
+    <p>De retour en 2026, l’équipe crée un musée pour partager ces découvertes avant que ses souvenirs du futur ne s’effacent.</p>
+    <p>Chaque exposition répond à trois questions : quel problème fallait-il résoudre ? Qui a imaginé une solution ? Qu’est-ce que cette solution a changé dans la vie des gens ?</p>
+    <a class="bouton" href="{{ path('frise') }}">Parcourir la frise</a>
+</article>
+{% endblock %}

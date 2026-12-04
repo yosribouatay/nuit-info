@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+{% block titre %}{{ annee ? 'L’année ' ~ annee : 'La frise' }}{% endblock %}
+{% block contenu %}
+{% if app.request.query.get('visite') == 'debut' %}
+    {% set message = 'Bienvenue ! Choisissez une année sur la frise, ou avancez avec « Année suivante ». Avant 2026, les faits sont documentés ; après, ils sont imaginés. Vous préférez un thème ? Allez dans les salles.' %}
+{% elseif annee == repere %}
+    {% set message = '2026 : notre point de départ. Derrière vous, des faits documentés. Devant vous, des scénarios imaginés.' %}
+{% elseif annee and annee > repere %}
+    {% set message = 'Ici, tout est imaginé. Ces expositions racontent un futur possible, pas des faits.' %}
+{% else %}
+    {% set message = 'Un point doré signale une réussite réelle, un cercle violet un futur imaginé.' %}
+{% endif %}
+{% include '_milo.html.twig' with {message: message} only %}
+
+<h1>{{ annee ? 'En ' ~ annee : 'De ' ~ debut ~ ' à ' ~ fin }}</h1>
+
+<nav class="frise" aria-label="Frise chronologique" data-frise>
+    <ol>
+        {% for a in debut..fin %}
+        {% set r = reperes[a] ?? {} %}
+        <li class="{{ a <= repere ? 'documente' : 'imagine' }}{% if a == repere %} pivot{% endif %}">
+            <a href="{{ path('frise', {annee: a}) }}" {% if a == annee %}aria-current="date"{% endif %}
+               aria-label="{{ a }}{% if r.reel ?? false %}, réussite réelle{% endif %}{% if r.fictif ?? false %}, futur imaginé{% endif %}{% if a == repere %}, année repère{% endif %}">
+                <span class="point{% if r.reel ?? false %} plein{% elseif r.fictif ?? false %} creux{% endif %}"></span>
+                <span class="an{% if a == debut or a == fin or a == repere or a == annee or a in [2016, 2036] %} visible{% endif %}">{{ a }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+</nav>
+<div class="frise-aide"><span>Documenté</span><span>Imaginé</span></div>
+
+<div class="pas">
+    {% if annee and annee > debut %}
+        <a class="bouton secondaire" href="{{ path('frise', {annee: annee - 1}) }}" rel="prev" data-prec>Année précédente</a>
+    {% endif %}
+    {% if not annee %}
+        <a class="bouton" href="{{ path('frise', {annee: debut}) }}" data-suiv>Commencer en {{ debut }}</a>
+    {% elseif annee < fin %}
+        <a class="bouton" href="{{ path('frise', {annee: annee + 1}) }}" rel="next" data-suiv>Année suivante</a>
+    {% endif %}
+    {% if annee %}<a class="lien" href="{{ path('frise') }}">Voir toutes les années</a>{% endif %}
+</div>
+
+{% if expositions %}
+    {% include '_cartes.html.twig' with {expositions: expositions} only %}
+{% else %}
+    <p class="vide">Aucune exposition en {{ annee }}.
+        {% if prochaine %}<a href="{{ path('frise', {annee: prochaine}) }}">Aller à la prochaine, en {{ prochaine }}</a>{% endif %}</p>
+{% endif %}
+{% endblock %}

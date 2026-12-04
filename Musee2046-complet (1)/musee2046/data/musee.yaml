@@ -1,0 +1,212 @@
+# Contenu du Musée 2046.
+# statut: reel   -> fait documenté (2006-2026), avec des sources obligatoires
+# statut: fictif -> scénario imaginé par l'équipe (jusqu'en 2046)
+# L'image se trouve dans public/img/<clé>.svg
+
+salles:
+  environnement:
+    slug: environnement
+    nom: Environnement
+    accroche: Des réponses à des problèmes liés à l’eau, à l’énergie ou aux déchets.
+  sante:
+    slug: sante
+    nom: Santé
+    accroche: Des projets qui améliorent l’accès aux soins ou la vie quotidienne des patients.
+  technologie:
+    slug: technologie
+    nom: Technologie
+    accroche: Des inventions qui rendent les outils et les services plus utiles au quotidien.
+
+expositions:
+
+  vaccin-hpv:
+    titre: Un vaccin contre un cancer
+    salle: sante
+    statut: reel
+    annee: 2006
+    date: 8 juin 2006
+    lieu: États-Unis
+    probleme: Certains papillomavirus humains (HPV) peuvent provoquer le cancer du col de l’utérus.
+    qui: Des chercheurs, dont ceux de l’Institut national du cancer américain, ont posé les bases scientifiques. Le laboratoire Merck a développé le vaccin Gardasil.
+    solution: Un vaccin qui protège contre les types de HPV les plus liés à ce cancer, autorisé par l’agence américaine du médicament (FDA).
+    impact: Pour la première fois, un vaccin permettait de prévenir ce cancer avant son apparition. Il a d’abord été autorisé pour les filles et les femmes de 9 à 26 ans.
+    sources:
+      - { titre: "National Cancer Institute : Gardasil et Cervarix", url: "https://techtransfer.cancer.gov/about/success-stories/gardasilcervarix" }
+      - { titre: "Immunize.org : communiqué de la FDA du 8 juin 2006", url: "https://www.immunize.org/news/iz-express/issue/604/" }
+
+  m-pesa:
+    titre: M-Pesa, l’argent par SMS
+    salle: technologie
+    statut: reel
+    annee: 2007
+    date: 6 mars 2007
+    lieu: Kenya
+    probleme: Sans compte bancaire, envoyer de l’argent à sa famille était difficile.
+    qui: Safaricom et Vodafone, avec un financement partiel du ministère britannique du Développement international.
+    solution: Un porte-monnaie sur un simple téléphone mobile, avec des agents de proximité pour déposer et retirer des espèces.
+    impact: Le service s’est étendu à d’autres pays. En 2022, Vodafone annonçait 51 millions de clients dans sept pays.
+    sources:
+      - { titre: "Vodafone : les 15 ans de M-Pesa (2022)", url: "https://www.vodafone.com/news/newsroom/empowering-people/mpesa-marks-15-years" }
+
+  repair-cafe:
+    titre: Le premier Repair Café
+    salle: technologie
+    statut: reel
+    annee: 2009
+    date: 18 octobre 2009
+    lieu: Amsterdam, Pays-Bas
+    probleme: Des objets réparables finissaient à la poubelle, faute de savoir-faire ou d’aide.
+    qui: Martine Postma, ancienne journaliste engagée pour la réduction des déchets.
+    solution: Un rendez-vous de quartier où des bénévoles aident gratuitement les habitants à réparer leurs objets.
+    impact: L’idée est devenue un mouvement international, avec des milliers de Repair Cafés.
+    sources:
+      - { titre: "Repair Café : à propos", url: "https://www.repaircafe.org/en/about/" }
+      - { titre: "Wikipédia (en) : Repair Café", url: "https://en.wikipedia.org/wiki/Repair_Caf%C3%A9" }
+
+  menafrivac:
+    titre: MenAfriVac contre la méningite A
+    salle: sante
+    statut: reel
+    annee: 2010
+    date: 6 décembre 2010
+    lieu: Ouagadougou, Burkina Faso
+    probleme: Des épidémies de méningite A frappaient régulièrement la « ceinture de la méningite », du Sénégal à l’Éthiopie.
+    qui: Le Meningitis Vaccine Project, partenariat entre l’OMS et PATH. Le vaccin est fabriqué par le Serum Institute of India.
+    solution: Un vaccin conçu pour l’Afrique, à moins de 0,50 dollar la dose, lancé par une campagne nationale au Burkina Faso.
+    impact: Plus de 235 millions de personnes vaccinées dans 16 pays entre 2010 et novembre 2015. Les épidémies de méningite A ont été éliminées de la région, même si d’autres souches circulent encore.
+    sources:
+      - { titre: "OMS Afrique : lancement du 6 décembre 2010", url: "https://www.afro.who.int/pt/node/7442" }
+      - { titre: "OMS Afrique : 235 millions de personnes vaccinées", url: "https://www.afro.who.int/fr/node/6952" }
+      - { titre: "Étude : l’élimination des épidémies de méningite A", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6822966" }
+
+  eau-de-brouillard:
+    titre: L’eau du brouillard à Aït Baamrane
+    salle: environnement
+    statut: reel
+    annee: 2016
+    date: Septembre 2016 (prix de l’ONU Climat)
+    lieu: Aït Baamrane, sud-ouest du Maroc
+    probleme: Avec la sécheresse, la plupart des femmes passaient plus de trois heures par jour à chercher de l’eau.
+    qui: Dar Si Hmad, une association marocaine dirigée par des femmes.
+    solution: Des filets qui captent les gouttelettes du brouillard, reliés à des réservoirs et à des canalisations jusqu’aux villages.
+    impact: En 2016, environ 600 m² de filets recueillaient en moyenne 6 300 litres par jour et desservaient plus de 400 personnes dans cinq villages.
+    sources:
+      - { titre: "ONU Climat (CCNUCC) : fiche du projet", url: "https://unfccc.int/node/10018" }
+
+  noor-ouarzazate:
+    titre: Noor, le soleil de Ouarzazate
+    salle: environnement
+    statut: reel
+    annee: 2016
+    date: 4 février 2016
+    lieu: Ouarzazate, Maroc
+    probleme: Le Maroc importait l’essentiel de son énergie et cherchait à réduire sa dépendance aux combustibles fossiles.
+    qui: L’agence marocaine de l’énergie solaire (Masen), avec des partenaires internationaux dont la Banque africaine de développement et la Banque mondiale.
+    solution: Noor I, une centrale solaire thermique de 160 MW où des miroirs concentrent la chaleur du soleil, qui peut être stockée.
+    impact: À son ouverture, la banque allemande KfW prévoyait de l’électricité pour au moins 350 000 personnes. C’était la première phase d’un complexe plus grand.
+    sources:
+      - { titre: "Banque mondiale : inauguration de la centrale", url: "https://www.worldbank.org/en/news/press-release/2016/02/04/worlds-largest-concentrated-solar-plant-opened-in-morocco" }
+      - { titre: "KfW : mise en service de Noor I", url: "https://www.kfw-entwicklungsbank.de/International-financing/KfW-Development-Bank/News/News-Details_338561.html" }
+
+  drones-du-sang:
+    titre: Le sang livré par drone
+    salle: sante
+    statut: reel
+    annee: 2016
+    date: 14 octobre 2016
+    lieu: District de Muhanga, Rwanda
+    probleme: Sur des routes de collines, obtenir du sang en urgence pouvait prendre des heures.
+    qui: Le gouvernement du Rwanda et l’entreprise Zipline.
+    solution: Des drones qui partent d’un centre de distribution et larguent les poches de sang par parachute près des hôpitaux.
+    impact: À l’hôpital de Kabgayi, la MIT Technology Review rapportait un délai passé de quatre heures à quinze minutes. Une étude présentée par Wharton a aussi mesuré moins de gaspillage de sang.
+    sources:
+      - { titre: "Gavi : lancement du service national", url: "https://www.gavi.org/news/media-room/rwanda-launches-worlds-first-national-drone-delivery-service-powered-zipline" }
+      - { titre: "MIT Technology Review : les livraisons de Zipline", url: "https://www.technologyreview.com/2017/06/08/151339/blood-from-the-sky-ziplines-ambitious-medical-drone-delivery-in-africa/amp/" }
+      - { titre: "Wharton : les drones et la santé au Rwanda", url: "https://knowledge.wharton.upenn.edu/article/how-rwanda-is-using-drones-to-improve-health-care/" }
+
+  chargeur-commun:
+    titre: Un chargeur pour presque tout
+    salle: technologie
+    statut: reel
+    annee: 2024
+    date: 28 décembre 2024
+    lieu: Union européenne
+    probleme: Des câbles différents d’un appareil à l’autre, des chargeurs en trop et des déchets électroniques.
+    qui: La Commission européenne a proposé la règle, adoptée par le Parlement européen et le Conseil.
+    solution: Le port USB-C devient obligatoire pour les téléphones, tablettes, appareils photo et d’autres appareils vendus dans l’UE.
+    impact: Un même chargeur peut servir à plusieurs appareils. La règle s’applique aussi aux ordinateurs portables depuis le 28 avril 2026.
+    sources:
+      - { titre: "Commission européenne : le chargeur commun", url: "https://commission.europa.eu/news/eu-common-charger-rules-power-all-your-devices-single-charger-2024-12-28_en" }
+
+  passeport-de-reparation:
+    titre: Le carnet de réparation
+    salle: technologie
+    statut: fictif
+    annee: 2029
+    date: "2029"
+    lieu: Sfax, Tunisie
+    probleme: Personne ne savait comment ouvrir un appareil ni quelle pièce commander.
+    qui: Des lycéens et des réparateurs de la médina (personnages imaginés).
+    solution: Un code sur chaque appareil mène à un carnet partagé avec les pannes connues, les schémas et les gestes de réparation.
+    impact: Dans notre scénario, une panne simple se répare dans le quartier au lieu de finir par un remplacement.
+
+  batteries-du-marche:
+    titre: La seconde vie des batteries
+    salle: environnement
+    statut: fictif
+    annee: 2033
+    date: "2033"
+    lieu: Gabès, Tunisie
+    probleme: Des batteries usagées s’entassaient alors que le marché manquait d’électricité le soir.
+    qui: Une coopérative de commerçants et d’électriciens (imaginée).
+    solution: Les batteries encore en état sont testées, assemblées dans une armoire sécurisée et rechargées par des panneaux solaires.
+    impact: Dans notre scénario, les étals restent éclairés et les batteries attendent plus longtemps avant le recyclage.
+
+  ordonnance-parlante:
+    titre: L’ordonnance qui parle
+    salle: sante
+    statut: fictif
+    annee: 2037
+    date: "2037"
+    lieu: Kairouan, Tunisie
+    probleme: Des patients confondaient leurs médicaments, surtout lorsqu’ils lisaient difficilement.
+    qui: Une pharmacienne et une association de patients (imaginées).
+    solution: Une étiquette que l’on approche du téléphone pour entendre, en dialecte local, quand et comment prendre le traitement.
+    impact: Dans notre scénario, les patients gagnent en autonomie et les erreurs de prise diminuent.
+
+  aquatoit:
+    titre: AquaToit
+    salle: environnement
+    statut: fictif
+    annee: 2042
+    date: "2042"
+    lieu: Une école de Sousse, Tunisie
+    probleme: Le jardin de l’école séchait chaque été et l’eau était rare.
+    qui: Des élèves, leurs enseignants et une équipe de chercheurs (imaginés).
+    solution: Un toit qui capte l’humidité de l’air, la condense et la conduit vers un réservoir pour arroser le jardin.
+    impact: Dans notre scénario, le jardin reste vert et les élèves apprennent à mesurer et à économiser l’eau.
+    enquete: true
+
+  clinique-itinerante:
+    titre: La clinique itinérante
+    salle: sante
+    statut: fictif
+    annee: 2044
+    date: "2044"
+    lieu: Villages du gouvernorat de Kasserine, Tunisie
+    probleme: Des habitants de villages éloignés renonçaient à consulter à cause de la distance.
+    qui: Une équipe mobile de soignants et des relais dans les villages (imaginés).
+    solution: Un véhicule équipé passe selon un calendrier fixe et assure les consultations et le suivi entre deux visites.
+    impact: Dans notre scénario, les habitants accèdent à des consultations et à un suivi régulier près de chez eux.
+
+  atelier-pieces:
+    titre: L’atelier des pièces introuvables
+    salle: technologie
+    statut: fictif
+    annee: 2046
+    date: "2046"
+    lieu: Un quartier de Tunis
+    probleme: Des appareils en bon état étaient jetés parce qu’une seule pièce n’existait plus.
+    qui: Un collectif de réparateurs et d’habitants (imaginé).
+    solution: Un atelier de quartier numérise la pièce cassée et en fabrique une nouvelle à la demande.
+    impact: Dans notre scénario, les appareils durent plus longtemps et le quartier partage son savoir-faire.

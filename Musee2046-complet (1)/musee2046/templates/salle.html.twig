@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block titre %}Salle {{ salle.nom }}{% endblock %}
+{% block contenu %}
+{% include '_milo.html.twig' with {message: 'Les cadres dorés montrent des réussites réelles. Les cadres en pointillés, un futur imaginé.'} only %}
+<h1>Salle {{ salle.nom }}</h1>
+<p class="chapeau">{{ salle.accroche }}</p>
+<p class="autres-salles">Autres salles :
+    {% for s in salles|filter(x => x.slug != salle.slug) %}<a href="{{ path('salle', {slug: s.slug}) }}">{{ s.nom }}</a>{% endfor %}
+</p>
+{% include '_cartes.html.twig' with {expositions: expositions} only %}
+{% endblock %}

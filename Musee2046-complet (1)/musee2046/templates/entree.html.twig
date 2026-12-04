@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block classe %}page-entree{% endblock %}
+{% block entete %}{% endblock %}
+{% block contenu %}
+<div class="hall">
+    <h1>Musée 2046</h1>
+    <p class="sous-titre">Les réussites de l’humanité</p>
+
+    <div class="billet" data-billet>
+        <div class="billet-corps">
+            <h2>Votre billet pour 2046</h2>
+            <p>Un voyage de 2006 à 2046, à travers des problèmes résolus et des solutions encore à inventer.</p>
+            <dl>
+                <div><dt>Départ</dt><dd>2026</dd></div>
+                <div><dt>Salles</dt><dd>3</dd></div>
+                <div><dt>Visiteur</dt><dd>1 personne</dd></div>
+            </dl>
+        </div>
+        <div class="billet-talon">
+            <a class="bouton" href="{{ path('frise', {visite: 'debut'}) }}" data-entrer>Entrer dans le musée</a>
+        </div>
+    </div>
+
+    {% include '_milo.html.twig' with {message: 'Bonsoir ! Je suis Milo. Prenez votre billet et entrez : je vous montrerai comment commencer la visite.'} only %}
+</div>
+{% endblock %}
+{% block pied %}{% endblock %}

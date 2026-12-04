@@ -1,0 +1,25 @@
+La fusée du temps : 2006 - 2046
+
+[00:02] Attachez vos ceintures ! Cette fusée voyage dans le temps. Départ : 2006. Destination : 2046.
+[00:11] 2006 : le stockage en ligne s'ouvre aux entreprises avec Amazon S3. Nos fichiers montent dans le nuage.
+[00:21] 2007 : le premier iPhone arrive. Le téléphone devient un ordinateur tactile, dans la poche.
+[00:30] 2012 : au CERN, on découvre le boson de Higgs, une pièce clé du puzzle de la matière.
+[00:38] 2015 : une fusée Falcon 9 revient se poser sur Terre. L'espace commence à se réutiliser.
+[00:47] 2019 : l'humanité dévoile la toute première image d'un trou noir.
+[00:54] 2020 : en moins d'un an, des vaccins à A R N messager arrivent contre le Covid.
+[01:01] 2021 : le télescope James Webb s'envole, pour observer la jeunesse de l'univers.
+[01:09] 2022 : avec Chat G P T, des millions de personnes se mettent à dialoguer avec une intelligence artificielle.
+[01:18] 2026 : quatre astronautes font le tour de la Lune. Une première depuis plus de cinquante ans !
+[01:26] Attention ! Ici s'arrête le réel. À partir de 2027, voici le futur que nous imaginons.
+[01:35] 2027 : un traducteur instantané permet à chacun de parler avec le monde entier, même en langue des signes.
+[01:44] 2030 : des villes entières vivent grâce au soleil et au vent.
+[01:51] 2033 : on répare un cœur avec des tissus imprimés à partir de nos propres cellules.
+[01:58] 2037 : les premiers humains marchent sur Mars, et regardent la Terre briller au loin.
+[02:06] 2041 : l'eau potable arrive enfin dans chaque village de la planète.
+[02:13] 2046 : toutes ces réussites sont réunies dans un lieu ouvert à tous : le musée des réussites de l'Humanité.
+[02:22] Mais mes souvenirs s'effacent déjà. Retour en 2026, pour la vingtième Nuit de l'Info.
+[02:30] Notre mission cette nuit : construire ce musée sur le Web, avec des salles à explorer et des visites guidées.
+[02:39] Un musée lisible, accessible au clavier, pensé pour toutes et tous.
+[02:45] Car le futur n'est pas un endroit où l'on attend. C'est un endroit que l'on construit. Embarquez !
+
+Voix de synthèse : Piper, voix française « siwis » (corpus SIWIS, CC BY 4.0).
